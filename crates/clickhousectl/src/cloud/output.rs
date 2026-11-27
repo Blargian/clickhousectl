@@ -131,6 +131,16 @@ pub enum CloudErrorCode {
     #[cfg(feature = "experimental-claimable")]
     #[serde(rename = "claimable_unavailable")]
     ClaimableUnavailable,
+    /// `cloud claim` found no organisation to claim: the project has no saved
+    /// key pair or `organization_id` from `cloud init`, or the API refused the
+    /// key for that organisation.
+    #[cfg(feature = "experimental-claimable")]
+    #[serde(rename = "not_claimable")]
+    NotClaimable,
+    /// `cloud claim` found the organisation already claimed; no link was made.
+    #[cfg(feature = "experimental-claimable")]
+    #[serde(rename = "already_claimed")]
+    AlreadyClaimed,
 }
 
 impl CloudErrorCode {
@@ -200,6 +210,10 @@ impl CloudErrorCode {
         Self::AlreadyInitialized,
         #[cfg(feature = "experimental-claimable")]
         Self::ClaimableUnavailable,
+        #[cfg(feature = "experimental-claimable")]
+        Self::NotClaimable,
+        #[cfg(feature = "experimental-claimable")]
+        Self::AlreadyClaimed,
     ];
 }
 
@@ -962,6 +976,10 @@ mod tests {
                 "already_initialized",
                 #[cfg(feature = "experimental-claimable")]
                 "claimable_unavailable",
+                #[cfg(feature = "experimental-claimable")]
+                "not_claimable",
+                #[cfg(feature = "experimental-claimable")]
+                "already_claimed",
             ]
         );
     }

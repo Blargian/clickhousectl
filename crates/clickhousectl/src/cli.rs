@@ -521,7 +521,7 @@ mod tests {
         let cloud = root.find_subcommand("cloud").unwrap();
         let mut cloud_commands = Vec::new();
         if cfg!(feature = "experimental-claimable") {
-            cloud_commands.push("init");
+            cloud_commands.extend(["init", "claim"]);
         }
         cloud_commands.extend([
             "auth",
