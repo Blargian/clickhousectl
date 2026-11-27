@@ -54,7 +54,8 @@ SOURCE_PATH_SUITES = {
     ),
     "crates/clickhouse-cloud-api/src/client/backups.rs": frozenset({"service"}),
     "crates/clickhouse-cloud-api/src/client/byoc.rs": frozenset({"organization"}),
-    # `POST /v1/claimable` (experimental `cloud init`) has no live suite.
+    # `/v1/claimable` (experimental `cloud init` and `cloud claim`) has no live
+    # suite.
     "crates/clickhouse-cloud-api/src/client/claimable.rs": NO_SUITES,
     "crates/clickhouse-cloud-api/src/client/clickpipes.rs": frozenset(
         {"clickpipes"}
@@ -247,6 +248,7 @@ TEST_PATH_SUITES = {
     "crates/clickhouse-cloud-api/tests/client/api_keys.rs": NO_SUITES,
     "crates/clickhouse-cloud-api/tests/client/backups.rs": NO_SUITES,
     "crates/clickhouse-cloud-api/tests/client/byoc.rs": NO_SUITES,
+    "crates/clickhouse-cloud-api/tests/client/claimable.rs": NO_SUITES,
     "crates/clickhouse-cloud-api/tests/client/clickpipes.rs": NO_SUITES,
     "crates/clickhouse-cloud-api/tests/client/clickstack.rs": NO_SUITES,
     "crates/clickhouse-cloud-api/tests/client/client.rs": NO_SUITES,

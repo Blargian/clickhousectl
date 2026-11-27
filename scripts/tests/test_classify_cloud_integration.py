@@ -273,6 +273,7 @@ class CloudIntegrationClassifierTests(unittest.TestCase):
                 "crates/clickhouse-cloud-api/tests/client/api_keys.rs",
                 "crates/clickhouse-cloud-api/tests/client/backups.rs",
                 "crates/clickhouse-cloud-api/tests/client/byoc.rs",
+                "crates/clickhouse-cloud-api/tests/client/claimable.rs",
                 "crates/clickhouse-cloud-api/tests/client/clickpipes.rs",
                 "crates/clickhouse-cloud-api/tests/client/clickstack.rs",
                 "crates/clickhouse-cloud-api/tests/client/client.rs",

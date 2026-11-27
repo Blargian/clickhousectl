@@ -185,7 +185,8 @@ pub use byoc::{
     ByocInfrastructureValidationCloudprovider, ByocRestrictedFacts, ByocRestrictedFactsResponse,
 };
 pub use claimable::{
-    ClaimableOrganization, ClaimableOrganizationApiKey, ClaimableOrganizationLimits,
+    Claim, ClaimPostRequest, ClaimStatus, ClaimableOrganization, ClaimableOrganizationApiKey,
+    ClaimableOrganizationLimits,
 };
 pub use clickpipes::*;
 pub use clickstack::*;

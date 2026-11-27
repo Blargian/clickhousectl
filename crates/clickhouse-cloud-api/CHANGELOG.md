@@ -16,6 +16,20 @@ minor version; read the entries before raising it.
 
 ## Unreleased
 
+The `claim_create` and `claim_get` methods start and read the claim
+of an organization that `claimable_organization_create` made. Both take the
+organization ID and authenticate with the agent key that call returned; the
+endpoints check the key itself and need no permission. `claim_create` sends a
+`ClaimPostRequest` (an empty body) to `POST /v1/claimable/claim/{organizationId}`
+and returns `ApiResponse<Claim>`: a one-time `claim_url` and the organization's
+`expires_at`. Each call replaces the previous link. `claim_get` reads
+`GET /v1/claimable/claim/{organizationId}` and returns
+`ApiResponse<ClaimStatus>`: `status` (`pending`, `claimed` or `denied`),
+`reason` when denied, and `claimed_at` when claimed. `status` and `reason` are
+strings, so a value added later still deserializes. It answers 404 until a
+claim is started. The endpoints are not yet available in production. No
+existing API changes.
+
 ## 0.6.1
 
 The vendored OpenAPI snapshot is refreshed from the live spec.
